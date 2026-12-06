@@ -1,0 +1,37 @@
+Copy files
+
+  gam user copy drivefile >>>folder/file ID<<< recursive depth N parentid >>>Folder/drive ID<<<
+  
+    N - liczba określająca jak głęboko ma szukać plików
+
+
+File Info
+   gam user >>username<< show filelist query 'title="filename/foldername"' id
+   
+   output:
+    Owner,id
+    username,file_id
+
+Ownership Claim
+
+ownership claim
+gam <UserTypeEntity> claim ownership <DriveFileEntity> [skipids <DriveFileEntity>] [skipusers <UserTypeEntity>] [subdomains <DomainNameEntity>] [includetrashed] [writerscantshare] [preview] [filepath] [todrive [<ToDriveAttributes>]]
+
+plik u patryka
+
+jerry-mbp:bin jerry$ gam user jerry claim ownership 19d_-c7x7wEpHdSIaRv8U7qAgDgISVt3lzUmfIDbx9R0
+User: user1@example.com, Claim Ownership 1 Drive File/Folder
+  User: user1@example.com, Claim Ownership Drive File: sample-document (EXAMPLE_FILE_ID)
+    User: user1@example.com, Claim Ownership 1 User
+      User: user1@example.com, Claim Ownership 1 Drive File/Folder from User: user2@example.com
+        User: user1@example.com, Drive File: sample-document (EXAMPLE_FILE_ID), Ownership Claimed from User: user2@example.com
+        User: user2@example.com, Drive File: sample-document (EXAMPLE_FILE_ID), Role: writer, Retained
+
+not Example Organization owner
+
+jerry-mbp:bin jerry$ gam user jerry claim ownership 0B1LVSYB2hv9kTXlpNWhDX0k3c28
+User: user1@example.com, Claim Ownership 1 Drive File/Folder
+  User: user1@example.com, Claim Ownership Drive File: sample-document.jpg (EXAMPLE_FILE_ID)
+    User: user1@example.com, Claim Ownership 1 User
+      User: user1@example.com, Claim Ownership Not Performed 1 Drive File/Folder from User: user3@example.com
+        User: user1@example.com, Drive File: sample-document.jpg (EXAMPLE_FILE_ID), Ownership Not Claimed: User: user3@example.com in other domain.
